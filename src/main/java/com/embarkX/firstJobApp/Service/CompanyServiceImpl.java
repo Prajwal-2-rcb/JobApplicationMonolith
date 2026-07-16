@@ -19,4 +19,15 @@ public class CompanyServiceImpl implements CompanyService {
         return companyRepository.findAll();
     }
 
+    @Override
+    public Company updateCompany(Company company, Long id) {
+        // Check if the company exists in the database
+        Company existingCompany = companyRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Company not found with id: " + id));
+        existingCompany.setName(company.getName());
+        existingCompany.setDescription(company.getDescription());
+        return companyRepository.save(existingCompany);
+
+    }
+
 }

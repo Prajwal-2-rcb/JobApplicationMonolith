@@ -4,9 +4,8 @@ package com.embarkX.firstJobApp.Controller;
 import com.embarkX.firstJobApp.Entity.Company;
 import com.embarkX.firstJobApp.Service.CompanyService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -18,8 +17,14 @@ public class CompanyController {
     private final CompanyService companyService;
 
     @GetMapping("/getAllCompanies")
-    public List<Company> getAllCompanies() {
-          return  companyService.getAllCompanies();
+    public ResponseEntity<List<Company>> getAllCompanies() {
+          return  ResponseEntity.ok(companyService.getAllCompanies());
 
+    }
+
+    @PutMapping("/updateCompany/{id}")
+    public ResponseEntity<Company> updateCompany(@RequestBody Company company,@PathVariable Long id) {
+        // Call the service layer to update the company
+        return ResponseEntity.ok(companyService.updateCompany(company, id));
     }
 }
