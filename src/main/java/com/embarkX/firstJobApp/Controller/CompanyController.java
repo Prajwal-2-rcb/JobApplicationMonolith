@@ -27,4 +27,11 @@ public class CompanyController {
         // Call the service layer to update the company
         return ResponseEntity.ok(companyService.updateCompany(company, id));
     }
+
+    @PostMapping("/addCompany")
+    public ResponseEntity<String> addCompany(@RequestBody Company company) {
+        // Call the service layer to add the company
+        companyService.addCompany(company);
+        return ResponseEntity.ok("Company added successfully");
+    }
 }

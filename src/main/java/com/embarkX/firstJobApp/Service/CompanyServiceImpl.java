@@ -30,4 +30,9 @@ public class CompanyServiceImpl implements CompanyService {
 
     }
 
+    @Override
+    public void  addCompany(Company company) {
+        companyRepository.save(company);
+    }
+
 }

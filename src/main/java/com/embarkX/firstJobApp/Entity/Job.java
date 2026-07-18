@@ -1,10 +1,6 @@
 package com.embarkX.firstJobApp.Entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.Size;
 import lombok.*;
 
 
@@ -30,4 +26,11 @@ public class Job {
     private double maxSalary;
 
     private String location;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(
+            name = "company_id",
+            nullable = false
+    )
+    private Company company;
 }
