@@ -33,4 +33,9 @@ public class JobRequest {
 
     @NotBlank(message = "Location is mandatory")
     private String location;
+
+    @NotNull(message = "Company Id is mandatory")
+    private Long companyId;
+
+
 }

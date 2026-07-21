@@ -1,7 +1,9 @@
 package com.embarkX.firstJobApp.Service;
 
 import com.embarkX.firstJobApp.DTOs.JobRequest;
+import com.embarkX.firstJobApp.Entity.Company;
 import com.embarkX.firstJobApp.Entity.Job;
+import com.embarkX.firstJobApp.Repository.CompanyRepository;
 import com.embarkX.firstJobApp.Repository.JobRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,10 +17,17 @@ public class JobServiceImpl implements JobService {
 
     private final JobRepository jobRepository;
 
+    private final CompanyRepository companyRepository;
+
     @Override
     public void addJob(JobRequest jobRequest) {
 
-        Job job = convertToJob(jobRequest);
+        Company company = companyRepository.findById(jobRequest.getCompanyId())
+                .orElseThrow(() ->
+                        new RuntimeException("Company not found with id: " + jobRequest.getCompanyId()));
+
+
+        Job job = convertToJob(jobRequest, company);
         jobRepository.save(job);
 
     }
@@ -55,7 +64,7 @@ public class JobServiceImpl implements JobService {
 
     }
 
-    public Job convertToJob(JobRequest jobRequest) {
+    public Job convertToJob(JobRequest jobRequest, Company company) {
 
         return Job.builder()
                 .title(jobRequest.getTitle())
@@ -63,6 +72,7 @@ public class JobServiceImpl implements JobService {
                 .location(jobRequest.getLocation())
                 .minSalary(jobRequest.getMinSalary())
                 .maxSalary(jobRequest.getMaxSalary())
+                .company(company)
                 .build();
     }
 }
