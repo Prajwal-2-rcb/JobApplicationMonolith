@@ -35,4 +35,14 @@ public class CompanyServiceImpl implements CompanyService {
         companyRepository.save(company);
     }
 
+    @Override
+    public void getCompanyById(Long id) {
+        companyRepository.findById(id);
+    }
+
+    @Override
+    public void deleteCompanyById(Long id) {
+        companyRepository.deleteById(id);
+    }
+
 }

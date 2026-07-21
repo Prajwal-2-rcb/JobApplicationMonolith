@@ -11,4 +11,9 @@ public interface CompanyService {
     Company updateCompany(Company company, Long id);
 
     void addCompany(Company company);
+  
+
+    void getCompanyById(Long id);
+
+    void deleteCompanyById(Long id);
 }
