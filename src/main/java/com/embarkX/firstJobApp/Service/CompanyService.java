@@ -13,7 +13,7 @@ public interface CompanyService {
     void addCompany(Company company);
   
 
-    void getCompanyById(Long id);
+    Company getCompanyById(Long id);
 
     void deleteCompanyById(Long id);
 }

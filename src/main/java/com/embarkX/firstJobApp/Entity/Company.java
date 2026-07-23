@@ -35,4 +35,12 @@ public class Company {
     @JsonIgnore
     private List<Job> jobs = new ArrayList<>();
 
+    @OneToMany(
+            mappedBy = "company",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true,
+            fetch = FetchType.LAZY
+    )
+    private List<Review> reviews = new ArrayList<>();
+
 }

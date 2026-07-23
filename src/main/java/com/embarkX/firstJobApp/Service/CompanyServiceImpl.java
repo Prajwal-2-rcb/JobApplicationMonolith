@@ -2,6 +2,7 @@ package com.embarkX.firstJobApp.Service;
 
 
 import com.embarkX.firstJobApp.Entity.Company;
+import com.embarkX.firstJobApp.Exceptions.CompanyNotFoundException;
 import com.embarkX.firstJobApp.Repository.CompanyRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -36,8 +37,8 @@ public class CompanyServiceImpl implements CompanyService {
     }
 
     @Override
-    public void getCompanyById(Long id) {
-        companyRepository.findById(id);
+    public Company getCompanyById(Long id) {
+        return companyRepository.findById(id).orElseThrow(() -> new CompanyNotFoundException(id));
     }
 
     @Override
