@@ -39,8 +39,8 @@ public class CompanyController {
     @GetMapping("/getCompanyById/{id}")
     public ResponseEntity<Company> getCompanyById(@PathVariable Long id) {
         // Call the service layer to retrieve the company by ID
-        companyService.getCompanyById(id);
-        return new ResponseEntity<>(HttpStatus.OK);
+        return ResponseEntity.ok(companyService.getCompanyById(id));
+
     }
 
     @DeleteMapping("/deleteCompany/{id}")

@@ -30,5 +30,43 @@ public class ReviewController {
         return ResponseEntity.ok("Review added successfully for company ID: " + companyId);
     }
 
+    @GetMapping("/reviews/{reviewId}")
+    public ResponseEntity<Review> getReviewById(@PathVariable Long companyId, @PathVariable Long reviewId) {
+        // Here you would typically call a service method to get the review by ID
+        // For demonstration, let's assume you have a method in your service to get a review by ID
+        Review review = reviewService.getReviewById(companyId, reviewId);
+        if (review != null) {
+            return ResponseEntity.ok(review);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+
+    }
+
+    @DeleteMapping("/reviews/{reviewId}")
+    public ResponseEntity<String> deleteReview(@PathVariable Long companyId, @PathVariable Long reviewId) {
+        // Here you would typically call a service method to delete the review by ID
+        // For demonstration, let's assume you have a method in your service to delete a review by ID
+       boolean value= reviewService.deleteReview(companyId, reviewId);
+        if(value){
+            return ResponseEntity.ok("Review deleted successfully for company ID: " + companyId + " and review ID: " + reviewId);
+        }else{
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+
+    @PutMapping("/reviews/{reviewId}")
+    public ResponseEntity<String> updateReview(@PathVariable Long companyId, @PathVariable Long reviewId, @RequestBody Review updatedReview) {
+        // Here you would typically call a service method to update the review by ID
+        // For demonstration, let's assume you have a method in your service to update a review by ID
+        boolean value=reviewService.updateReview(companyId, reviewId, updatedReview);
+        if(value){
+            return ResponseEntity.ok("Review updated successfully for company ID: " + companyId + " and review ID: " + reviewId);
+        }else{
+            return ResponseEntity.notFound().build();
+        }
+
+    }
 
 }
